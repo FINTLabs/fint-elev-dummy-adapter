@@ -41,5 +41,8 @@ public class CacheService {
             ElevResource elev = elevResources.get(i);
             elev.addPerson(Link.with(PersonResource.class, "fodselsnummer", personResources.get(i).getFodselsnummer().getIdentifikatorverdi()));
         });
+
+        elever.addAll(elevResources);
+        personer.addAll(personResources);
     }
 }

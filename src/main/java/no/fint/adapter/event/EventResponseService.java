@@ -31,6 +31,7 @@ public class EventResponseService {
         try {
             HttpHeaders headers = new HttpHeaders();
             headers.add(HeaderConstants.ORG_ID, event.getOrgId());
+            headers.add(HeaderConstants.CLIENT, "adapter");
             headers.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);
             String url = endpoints.getProviders().get(component) + endpoints.getResponse();
             log.info("{}: Posting response for {} ...", component, event.getAction());
